@@ -1,0 +1,6 @@
+{
+  "name": "Relay",
+  "description": "A customizable AI workbench powered by live OpenRouter free models with MCP connections, REST connectors, a local browser terminal, and a persistent virtual workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

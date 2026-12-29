@@ -1,0 +1,85 @@
+{
+  "appId": "com.ojai.workbench",
+  "productName": "OJ AI",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "server.js",
+    "electron/**/*",
+    "build/**/*",
+    "public/pwa-512x512.png",
+    "electron-builder.json",
+    ".github/workflows/build-desktop.yml",
+    "DESKTOP-BUILD.md",
+    "package.json",
+    "node_modules/**/*"
+  ],
+  "win": {
+    "icon": "public/pwa-512x512.png",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "artifactName": "OJ-AI-Setup-${version}-${arch}.${ext}",
+    "include": "build/installer.nsh",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "OJ AI",
+    "deleteAppDataOnUninstall": false
+  },
+  "portable": {
+    "artifactName": "OJ-AI-Portable-${version}-${arch}.${ext}"
+  },
+  "mac": {
+    "icon": "public/pwa-512x512.png",
+    "category": "public.app-category.developer-tools",
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "entitlements": "build/entitlements.mac.plist",
+    "entitlementsInherit": "build/entitlements.mac.plist",
+    "target": [
+      {
+        "target": "dmg",
+        "arch": ["arm64", "x64"]
+      },
+      {
+        "target": "zip",
+        "arch": ["arm64", "x64"]
+      }
+    ],
+    "artifactName": "OJ-AI-${version}-${arch}.${ext}"
+  },
+  "dmg": {
+    "title": "OJ AI ${version}",
+    "window": {
+      "width": 540,
+      "height": 380
+    },
+    "contents": [
+      {
+        "x": 140,
+        "y": 190
+      },
+      {
+        "x": 400,
+        "y": 190,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ]
+  }
+}
